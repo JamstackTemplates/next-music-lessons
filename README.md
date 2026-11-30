@@ -41,17 +41,18 @@ to remove the initial build instructions.
 | Add or edit a teacher | `content/teachers.ts`; the portrait uses `signatureColour` and `hairstyle` |
 | Concerts | `content/concerts.ts`; add new ones as `upcoming`, change to `past` afterwards. The site never infers this from today's date |
 | Instruments | `content/instruments.ts`; `staffPosition` (0–8, unique) places the note on The Staff; `teacherIds` must exist |
-| Email, phone, address, directions, hours | `content/business.ts` |
+| Homepage headline and introduction, email, phone, address, hours, founding year | `content/business.ts` |
 | Message checklist and reply wording on Contact | `content/business.ts` → `enquiries` |
-| Page headings, intros, buttons and captions | the route's `app/**/page.tsx`, e.g. `<Hero.Heading>` in `app/page.tsx` |
-| Name, description, domain, time zone | `site.config.json` (and `business.name`) |
+| Other page headings, intros, buttons and captions | the route's `app/**/page.tsx` |
+| Name, description, domain, time zone | `site.config.json` |
 | Colours, fonts, textures | `app/tailwind.input.css` |
 | Drawn art | `components/art/` (notation, instruments, recital room, portraits, stage pieces) |
 | Sitemap routes | `app/sitemap.ts` |
 
 Every collection is checked by `lib/content-rules.ts` during the build and in `npm test`. A bad edit fails
 with a message naming the item, for example `instrument "cello": teacher "nobody" does not exist in
-content/teachers.ts`. Hours must be same-day intervals; overnight hours are not supported.
+content/teachers.ts`. Edit `openingSchedule` with same-day intervals such as `Mo-Th 14:30–20:00; Fr 14:30–18:00`.
+Leave it blank to hide front-desk hours. Group classes have their own schedules in `content/fees.ts`.
 
 Example edit: change the 45-minute fee to 630 in `content/fees.ts` and set `ukulele-club` `places` to 4,
 then rebuild. The Home fee row, the Lessons fee schedule and the Ukulele Club entry all update, and its
@@ -67,7 +68,7 @@ then rebuild. The Home fee row, the Lessons fee schedule and the Ukulele Club en
   DarkModeToggle come from the published `jamstacks` package.
 - All illustrations are inline SVG components in `components/art/`, coloured by the same tokens.
   `public/og.png` is a 1200×630 social image made from the finished hero art.
-- The front-desk status ("Open now · until 20:00") is computed in the browser in `Australia/Melbourne` and
+- The front-desk status ("Open now · until 20:00") is computed in the browser in the configured time zone and
   refreshes every minute. Without JavaScript it reads "see the hours below".
 - The instrument filter on Lessons appears only with JavaScript; without it every instrument is shown.
 - Keyboard focus, a skip link, reduced motion and print styles are included. The footer credit is yours

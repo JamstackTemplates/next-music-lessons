@@ -32,7 +32,7 @@ export interface GroupClass {
   /** Whole AUD per 10-week term. */
   termFee: number;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
-  /** Local start time, HH:MM, inside that day's hours in content/business.ts. */
+  /** Local start time, HH:MM. Group classes have their own schedules. */
   time: string;
   /** Places left this term (whole number). 0 shows a "Waitlist" sticker. */
   places: number;
@@ -56,7 +56,7 @@ export const groupClasses: GroupClass[] = [
     description: 'Guitar, bass, keys, drums and vocals rehearse one song a fortnight and play it at the next concert.',
   },
   {
-    id: 'adult-choir', name: 'Southbank Adult Choir', ages: '18+', minutes: 60, termFee: 180,
+    id: 'adult-choir', name: 'Adult Choir', ages: '18+', minutes: 60, termFee: 180,
     day: 'Thursday', time: '18:45', places: 8,
     description: 'No audition and no reading required. Harmonies, warm-ups and tea after.',
   },

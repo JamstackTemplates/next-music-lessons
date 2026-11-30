@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const hasHours = business.hours.length > 0;
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
   return <>
     <PageHead marking="Con brio" title="Enquire about a trial lesson">
@@ -46,30 +47,33 @@ export default function ContactPage() {
           ? <div className="mt-5"><JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} /></div>
           : <p className="mt-3">Email us with the details on the left and we’ll reply within two school days.</p>}
         <div className="mt-6 border-t-2 border-dotted border-staff pt-5">
-          <p className="font-bold">Prefer email?</p>
+          <p className="font-bold">{hosted ? 'Prefer email?' : 'Email us'}</p>
           <p className="mt-1"><a className="text-link wrap-anywhere text-[1.15rem]" href={`mailto:${business.email}`}>{business.email}</a></p>
           <div className="mt-3 flex flex-wrap items-center gap-3"><CopyEmail email={business.email} /></div>
-          {business.phone ? <p className="mt-4">Or call the front desk on <a className="font-bold" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>{business.phone}</a> during opening hours.</p> : null}
+          {business.phone ? <p className="mt-4">Or call the front desk on <a className="font-bold" href={business.phoneHref}>{business.phone}</a>{hasHours ? ' during opening hours.' : '.'}</p> : null}
         </div>
       </section>
     </div>
 
-    {/* Barline-divided strip: address and hours */}
-    <section aria-label="Address and hours" className="bg-paper-deep">
-      <div className="wrap grid gap-8 py-10 md:grid-cols-2 md:divide-x-2 md:divide-ink">
-        <div className="md:pr-10">
-          <h2 className="text-[1.6rem]">Find us</h2>
-          <address className="mt-2 not-italic font-bold">{formattedAddress()}</address>
-          <ul className="mt-2 grid gap-1 text-pencil">{business.directions.map(d => <li key={d}>{d}</li>)}</ul>
-          <p className="mt-3"><a className="text-link" href={mapDirectionsUrl(business.mapQuery)}>Get directions</a></p>
+    {(business.address || hasHours) && (
+      <section aria-label={business.address && hasHours ? "Address and hours" : business.address ? "Address" : "Hours"} className="bg-paper-deep">
+        <div className="wrap grid gap-8 py-10 md:grid-cols-2 md:divide-x-2 md:divide-ink">
+          {business.address && <div className="md:pr-10">
+            <h2 className="text-[1.6rem]">Find us</h2>
+            <address className="mt-2 not-italic font-bold">{formattedAddress()}</address>
+            {business.directions.length > 0 && (
+              <ul className="mt-2 grid gap-1 text-pencil">{business.directions.map(d => <li key={d}>{d}</li>)}</ul>
+            )}
+            <p className="mt-3"><a className="text-link" href={mapDirectionsUrl(business.mapQuery)}>Get directions</a></p>
+          </div>}
+          {hasHours && <div className={business.address ? "md:pl-10" : undefined}>
+            <h2 className="text-[1.6rem]">Front desk hours</h2>
+            <HoursTable className="mt-3 max-w-sm" />
+            <TimeZoneNote className="text-pencil" />
+            <FrontDesk className="mt-4" />
+          </div>}
         </div>
-        <div className="md:pl-10">
-          <h2 className="text-[1.6rem]">Front desk hours</h2>
-          <HoursTable className="mt-3 max-w-sm" />
-          <TimeZoneNote className="text-pencil" />
-          <FrontDesk className="mt-4" />
-        </div>
-      </div>
-    </section>
+      </section>
+    )}
   </>;
 }

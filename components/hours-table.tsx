@@ -23,6 +23,8 @@ export function groupHours(hours: readonly OpeningHours[]) {
 
 /** Front-desk and lesson hours as a printed programme table with dotted leaders. */
 export function HoursTable({ className = '', tone = 'ink' }: { className?: string; tone?: 'ink' | 'stage' }) {
+  if (!business.hours.length) return null;
+
   return <dl className={`grid gap-1.5 ${className}`}>
     {groupHours(business.hours).map(group => <div key={group.days} className="flex items-baseline gap-2">
       <dt className="font-bold">{group.days}</dt>

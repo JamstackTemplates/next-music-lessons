@@ -12,11 +12,11 @@ const NAV = [
 ];
 
 export function Wordmark({ className = '' }: { className?: string }) {
-  return <span className={`flex items-center gap-3 ${className}`}>
+  return <span className={`flex min-w-0 items-center gap-3 ${className}`}>
     <ClefMark className="size-10 shrink-0 sm:size-12" />
     <span className="leading-none">
-      <span className="block whitespace-nowrap font-display text-[1.45rem] tracking-[.01em] sm:text-[1.7rem]">{business.wordmark}</span>
-      <span className="mt-1 block whitespace-nowrap text-[.74rem] font-bold text-pencil sm:text-[.8rem]">{business.wordmarkLine}</span>
+      <span className="block font-display wrap-anywhere text-[1.45rem] tracking-[.01em] sm:text-[1.7rem]">{business.wordmark}</span>
+      {business.wordmarkLine && <span className="mt-1 block wrap-anywhere text-[.74rem] font-bold text-pencil sm:text-[.8rem]">{business.wordmarkLine}</span>}
     </span>
   </span>;
 }
@@ -24,13 +24,13 @@ export function Wordmark({ className = '' }: { className?: string }) {
 export function SiteHeader() {
   return <header className="relative z-40 bg-paper">
     <div className="wrap flex min-h-[5rem] items-center justify-between gap-4">
-      <SiteLink href="/" className="no-underline" aria-label={`${business.name}, home`}><Wordmark /></SiteLink>
-      <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+      <SiteLink href="/" className="min-w-0 no-underline" aria-label={`${business.name}, home`}><Wordmark /></SiteLink>
+      <nav aria-label="Main" className="hidden shrink-0 items-center gap-6 md:flex">
         {NAV.map(item => <SiteLink key={item.href} href={item.href} markCurrent="page" className="nav-note">{item.label}</SiteLink>)}
         <SiteLink href="/contact/" className="button min-h-10 px-4 py-1.5 text-[.95rem]">Book a trial</SiteLink>
         <DarkModeToggle />
       </nav>
-      <div className="flex items-center gap-2 md:hidden">
+      <div className="flex shrink-0 items-center gap-2 md:hidden">
         <DarkModeToggle />
         <MobileMenu>
           <nav aria-label="Main">

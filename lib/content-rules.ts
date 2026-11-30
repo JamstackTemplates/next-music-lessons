@@ -6,7 +6,7 @@ import { groupClasses as allGroups, lessonLengths as allLengths, policies as all
   type GroupClass, type LessonLength, type Policy } from '../content/fees.ts';
 import { families, instruments as allInstruments, type Instrument } from '../content/instruments.ts';
 import { teachers as allTeachers, teachingWeek, type Teacher } from '../content/teachers.ts';
-import { validateHours } from './hours.ts';
+import { DAYS, validateHours } from './hours.ts';
 
 export interface ContentSet {
   instruments: readonly Instrument[];
@@ -112,10 +112,9 @@ export function contentProblems(set: ContentSet = {
     if (!Number.isInteger(group.termFee) || group.termFee <= 0) problems.push(`${label}: termFee must be a positive whole number of dollars`);
     if (!Number.isInteger(group.minutes) || group.minutes <= 0) problems.push(`${label}: minutes must be a positive whole number`);
     if (!CLOCK.test(group.time)) { problems.push(`${label}: time must be HH:MM`); continue; }
-    const hours = business.hours.find(h => h.day === group.day);
-    const start = toMinutes(group.time);
-    if (!hours?.opens || !hours.closes || start < toMinutes(hours.opens) || start + group.minutes > toMinutes(hours.closes)) {
-      problems.push(`${label}: ${group.day} ${group.time} for ${group.minutes} minutes is outside the hours in content/business.ts`);
+    if (!DAYS.includes(group.day)) problems.push(`${label}: unknown weekday "${group.day}"`);
+    if (toMinutes(group.time) + group.minutes > 24 * 60) {
+      problems.push(`${label}: the class must end on the same day`);
     }
   }
 
@@ -138,7 +137,7 @@ export function contentProblems(set: ContentSet = {
   }
 
   // Hours
-  try { validateHours(business.hours); } catch (error) { problems.push(`business.${(error as Error).message}`); }
+  try { if (business.hours.length) validateHours(business.hours); } catch (error) { problems.push(`business.${(error as Error).message}`); }
   return problems;
 }
 

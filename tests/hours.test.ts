@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -31,10 +30,14 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
 
-// Treble Clef front desk, Australia/Melbourne (AEDT = UTC+11 in summer, AEST = UTC+10 in winter).
-const school = (iso: string) => openingLabel(business.hours, 'Australia/Melbourne', new Date(iso));
-test('Treble Clef hours are valid same-day intervals', () => {
-  assert.doesNotThrow(() => validateHours(business.hours));
+// Front desk fixture, Australia/Melbourne (AEDT = UTC+11 in summer, AEST = UTC+10 in winter).
+const studioHours = parseOpeningHours('Mo-Th 14:30–20:00; Fr 14:30–18:00; Sa 08:30–16:00');
+const school = (iso: string) => openingLabel(studioHours, 'Australia/Melbourne', new Date(iso));
+test('front desk schedule parses grouped days and supports an empty schedule', () => {
+  assert.deepEqual(studioHours[3], { day: 'Thursday', opens: '14:30', closes: '20:00' });
+  assert.deepEqual(studioHours[6], { day: 'Sunday' });
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(openingLabel([], 'UTC'), 'See opening hours');
 });
 test('Monday boundaries in AEDT: 14:29 closed, 14:30 open, 19:59 open, 20:00 closed', () => {
   // Monday 30 Nov 2026 local = Monday 03:29Z etc.

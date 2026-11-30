@@ -40,7 +40,7 @@ function Marking({ children }: ContentProps) {
 
 function Heading({ children }: ContentProps) {
   return <>
-    <h1 id="hero-heading" className="mt-2 text-[clamp(2.7rem,5.6vw,5.4rem)] leading-[1.02]">{children}</h1>
+    <h1 id="hero-heading" className="mt-2 text-[clamp(2.7rem,5.6vw,5.4rem)] leading-[1.02] wrap-anywhere">{children}</h1>
     {/* Compact view of the recital room art on small screens so the first screen shows the scene and primary CTA. */}
     <div className="mt-3 -mx-3 md:hidden">
       <HeroArt decorative className="mx-auto max-h-[13.5rem] w-auto object-contain" />

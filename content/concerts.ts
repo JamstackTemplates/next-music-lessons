@@ -23,25 +23,25 @@ export interface Concert {
 export const concerts: Concert[] = [
   {
     id: 'summer-showcase-2026', title: 'Summer Showcase', date: '2026-12-12', startTime: '14:00', durationMinutes: 90,
-    venue: 'Recital room, Treble Clef', performers: 'Thirty-two students, from first-term pianists to Grade 7 cellists',
+    venue: 'Recital room', performers: 'Thirty-two students, from first-term pianists to Grade 7 cellists',
     entry: 'Free for families and friends', status: 'upcoming',
     programme: ['Little Crotchets: The Grand Old Duke of York', 'Piano trio: Ode to Joy', 'Rock Band Lab: Dancing Queen'],
   },
   {
     id: 'carols-in-the-foyer-2026', title: 'Carols in the Foyer', date: '2026-12-17', startTime: '17:30', durationMinutes: 45,
-    venue: 'Studio foyer', performers: 'Southbank Adult Choir with ukulele and string players',
+    venue: 'Studio foyer', performers: 'Adult Choir with ukulele and string players',
     entry: 'Free, all welcome', status: 'upcoming',
     programme: ['Choir: Silent Night', 'Ukulele Club: Jingle Bells', 'Everyone: Deck the Halls'],
   },
   {
     id: 'autumn-recital-2027', title: 'Autumn Recital', date: '2027-03-27', startTime: '14:00', durationMinutes: 90,
-    venue: 'Recital room, Treble Clef', performers: 'Term 1 soloists and the string ensemble',
+    venue: 'Recital room', performers: 'Term 1 soloists and the string ensemble',
     entry: 'Free for families and friends', status: 'upcoming',
     programme: ['String ensemble: Pachelbel’s Canon', 'Flute solo: Fauré, Sicilienne', 'Voice: On My Own'],
   },
   {
     id: 'spring-strings-2026', title: 'Spring Strings Afternoon', date: '2026-09-12', startTime: '15:00', durationMinutes: 60,
-    venue: 'Recital room, Treble Clef', performers: 'Violin and cello students',
+    venue: 'Recital room', performers: 'Violin and cello students',
     entry: 'Free for families and friends', status: 'past',
     programme: ['Twinkle variations for eleven violins', 'Cello duet: The Swan'],
   },

@@ -11,7 +11,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Instruments and term fees',
-  description: 'Piano, violin, cello, guitar, ukulele, flute, clarinet, drums and voice lessons in Southbank, with term fees for 30, 45 and 60-minute lessons and group classes.',
+  description: 'Piano, violin, cello, guitar, ukulele, flute, clarinet, drums and voice lessons, with term fees for 30, 45 and 60-minute lessons and group classes.',
   alternates: { canonical: absoluteUrl('/lessons/') },
 };
 

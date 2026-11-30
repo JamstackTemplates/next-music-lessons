@@ -23,8 +23,7 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -32,7 +31,11 @@ illustrations and palette rather than adding unrelated assets.
 
 File ownership for future edits:
 
-- `content/business.ts`: name, contact details, address, directions, hours, enquiry checklist and reply.
+- `site.config.json`: public name, description and time zone used by the Jamstacks setup form.
+- `content/business.ts`: setup literals for the homepage headline and introduction, email, phone,
+  address, front-desk schedule and founding year. The business details and structured data derive
+  from those literals. Refresh setup hashes after editing a reviewed file.
+- `content/business.ts` also holds demo directions, term notes and contact enquiry wording.
 - `content/fees.ts`: lesson lengths and term fees, group classes (places), policies.
 - `content/teachers.ts`, `content/instruments.ts`, `content/concerts.ts`: the collections.
 - `lib/content-rules.ts`: validation run by the build (`app/layout.tsx`) and `tests/content.test.ts`.

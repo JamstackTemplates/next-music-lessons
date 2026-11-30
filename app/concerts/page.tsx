@@ -4,11 +4,12 @@ import { CtaBand } from '../../components/cta-band';
 import { PageHead } from '../../components/page-head';
 import { SectionHeading } from '../../components/section-heading';
 import { CurtainSwag } from '../../components/art/stage';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Student concerts',
-  description: 'Upcoming student concerts at Treble Clef Music School in Southbank, free for families and friends.',
+  description: `Upcoming student concerts at ${business.name}, free for families and friends.`,
   alternates: { canonical: absoluteUrl('/concerts/') },
 };
 

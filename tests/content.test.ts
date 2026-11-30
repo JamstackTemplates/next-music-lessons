@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline, postalAddress } from '../content/business.ts';
 import { concerts, nextConcert, pastConcerts, upcomingConcerts } from '../content/concerts.ts';
 import { groupClasses, lessonLengths, policies } from '../content/fees.ts';
 import { instruments } from '../content/instruments.ts';
@@ -15,7 +15,8 @@ const withChange = (change: Partial<ContentSet>) => contentProblems({ ...base, .
 const problemsMatch = (problems: string[], pattern: RegExp) => assert.ok(problems.some(p => pattern.test(p)), `expected ${pattern} in:\n${problems.join('\n')}`);
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'wordmark', 'introduction', 'email'] as const) assert.ok(business[key].trim(), `business.${key}: required`);
+  assert.ok(headline.trim(), 'homepage headline: required');
+  for (const key of ['name', 'description', 'wordmark', 'introduction', 'email'] as const) assert.ok(business[key].trim(), `business.${key}: required`);
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length, 'business.enquiries.usefulToInclude: include message guidance');
@@ -49,7 +50,8 @@ test('fees are positive whole dollars that rise with lesson length; places are w
   problemsMatch(withChange({ lessonLengths: lessonLengths.map(l => l.id === '60' ? { ...l, termFee: 500 } : l) }), /lessonLengths "60": termFee must be more than the 45-minute fee/);
   problemsMatch(withChange({ lessonLengths: lessonLengths.map(l => l.id === '30' ? { ...l, termFee: 420.5 } : l) }), /lessonLengths "30": termFee must be a positive whole/);
   problemsMatch(withChange({ groupClasses: groupClasses.map(g => g.id === 'ukulele-club' ? { ...g, places: -1 } : g) }), /groupClass "ukulele-club": places/);
-  problemsMatch(withChange({ groupClasses: groupClasses.map(g => g.id === 'adult-choir' ? { ...g, time: '19:30' } : g) }), /groupClass "adult-choir": Thursday 19:30 for 60 minutes is outside the hours/);
+  assert.deepEqual(withChange({ groupClasses: groupClasses.map(g => g.id === 'adult-choir' ? { ...g, time: '19:30' } : g) }), []);
+  problemsMatch(withChange({ groupClasses: groupClasses.map(g => g.id === 'adult-choir' ? { ...g, time: '23:30' } : g) }), /groupClass "adult-choir": the class must end on the same day/);
 });
 
 test('concert dates are real and upcoming concerts sort soonest first', () => {
@@ -66,7 +68,12 @@ test('structured data is a MusicSchool with hours and upcoming concerts only, in
   const data = businessStructuredData('Australia/Melbourne');
   assert.equal(data['@type'], 'MusicSchool');
   assert.equal(data.email, business.email);
-  assert.equal(data.openingHoursSpecification.length, 6);
+  const openDays = business.hours.filter(day => day.opens && day.closes);
+  assert.equal(data.openingHoursSpecification?.length, openDays.length || undefined);
+  assert.deepEqual(data.address, postalAddress ? { '@type': 'PostalAddress', ...postalAddress } : undefined);
+  assert.equal(data.telephone, business.phone || undefined);
+  assert.ok(data.event.every(event => event.location.address === data.address));
+  assert.equal(businessStructuredData('').event[0].startDate, '2026-12-12T14:00:00');
   assert.deepEqual(data.event.map(e => e.startDate), ['2026-12-12T14:00:00+11:00', '2026-12-17T17:30:00+11:00', '2027-03-27T14:00:00+11:00']);
   assert.ok(data.event.every(e => e['@type'] === 'MusicEvent'));
 });

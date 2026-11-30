@@ -31,7 +31,7 @@ export interface Teacher {
 export const teachers: Teacher[] = [
   {
     id: 'margot-ellis', name: 'Margot Ellis', role: 'Founder and head of piano', instrumentIds: ['piano'],
-    bio: 'Margot opened Treble Clef in 2009 with one piano and a waiting list of nine. She still teaches four days a week and still keeps a jar of gold stars on the piano lid.',
+    bio: 'Margot started the school with one piano and a waiting list of nine. She still teaches four days a week and still keeps a jar of gold stars on the piano lid.',
     qualifications: 'BMus, Melbourne Conservatorium; AMEB examiner',
     teachingDays: ['Mon', 'Tue', 'Thu', 'Sat'], acceptingStudents: true, featured: true,
     signatureColour: 'primary', hairstyle: 'bun', favouritePiece: 'Satie, Gymnopédie No. 1',
@@ -45,21 +45,21 @@ export const teachers: Teacher[] = [
   },
   {
     id: 'priya-raman', name: 'Priya Raman', role: 'Voice and choir director', instrumentIds: ['voice'],
-    bio: 'Priya has sung in musical theatre tours and with chamber choirs, and directs the Southbank Adult Choir. Her timetable is full this term.',
+    bio: 'Priya has sung in musical theatre tours and with chamber choirs, and directs our adult choir. Her timetable is full this term.',
     qualifications: 'BFA (Music Theatre), WAAPA; CCM vocal pedagogy',
     teachingDays: ['Tue', 'Thu'], acceptingStudents: false, featured: true,
     signatureColour: 'plum', hairstyle: 'long', favouritePiece: 'Sondheim, Send in the Clowns',
   },
   {
     id: 'tom-whitlock', name: 'Tom Whitlock', role: 'Guitar and ukulele', instrumentIds: ['guitar', 'ukulele'],
-    bio: 'Tom gigs around Melbourne as a session guitarist and runs Ukulele Club. Every student learns a song they chose in their first month.',
+    bio: 'Tom performs as a session guitarist and runs Ukulele Club. Every student learns a song they chose in their first month.',
     qualifications: 'BMus (Contemporary), Box Hill Institute',
     teachingDays: ['Wed', 'Fri', 'Sat'], acceptingStudents: true, featured: false,
     signatureColour: 'gold', hairstyle: 'wave', favouritePiece: 'Tárrega, Lágrima',
   },
   {
     id: 'ana-sousa', name: 'Ana Sousa', role: 'Woodwind', instrumentIds: ['flute', 'clarinet'],
-    bio: 'Ana grew up in Lisbon playing in a town band and came to Melbourne to study. She is patient with squeaks and strict about long notes.',
+    bio: 'Ana grew up in Lisbon playing in a town band before going on to study performance. She is patient with squeaks and strict about long notes.',
     qualifications: 'MMus, University of Melbourne; AMusA (flute)',
     teachingDays: ['Mon', 'Thu'], acceptingStudents: true, featured: false,
     signatureColour: 'teal', hairstyle: 'curls', favouritePiece: 'Fauré, Sicilienne',

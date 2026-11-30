@@ -1,0 +1,29 @@
+{
+  "domain": "elan-bow-music.example",
+  "values": {
+    "name": "Élan & Bow Music Studio",
+    "description": "Individual music tuition for children, teenagers and adults, with approachable tutors, ensemble sessions and informal student performances.",
+    "timeZone": "Europe/London",
+    "headline": "Pick up an instrument. Play something real.",
+    "introduction": "Try a new instrument or return to one you love. Our studio offers individual lessons for children, teens and adults, with chances to play together.",
+    "email": "lessons@elan-bow-music.example",
+    "phone": "+44 117 496 0142",
+    "address": {
+      "streetAddress": "Studio 4, 26 Arpeggio Lane",
+      "addressLocality": "Bristol",
+      "addressRegion": "England",
+      "postalCode": "BS1 4QH",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "13:00–19:30",
+      "tuesday": "13:00–19:30",
+      "wednesday": "13:00–19:30",
+      "thursday": "13:00–18:30",
+      "friday": "12:00–16:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "foundingYear": "2016"
+  }
+}

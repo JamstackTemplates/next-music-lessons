@@ -1,82 +1,42 @@
-// Treble Clef Music School: a fictitious sample business for the Jamstacks gallery.
-// Shared contact details, hours and enquiry guidance. Page copy lives in app/**/page.tsx.
-import type { OpeningHours } from '../lib/hours.ts';
+// Shared school details reviewed by the Jamstacks setup form.
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours } from '../lib/hours.ts';
 
-export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Large first line of the wordmark. */
-  wordmark: string;
-  /** Second line of the wordmark. */
-  wordmarkLine: string;
-  /** Plain-text introduction used for fallback metadata and structured data. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
-  email: string;
-  /** Public phone number as displayed; blank hides it. */
-  phone: string;
-  /** Postal address used for display, maps and schema.org. */
-  address: {
-    /** First display line, e.g. the studio and landmark. */
-    line1: string;
-    addressLocality: string;
-    addressRegion: string;
-    postalCode: string;
-    addressCountry: string;
-  };
-  /** Google Maps search text. A public landmark keeps the sample fictitious. */
-  mapQuery: string;
-  /** Short how-to-get-here notes, shown in order. */
-  directions: string[];
-  /**
-   * Front-desk and lesson hours, one record per weekday, in the site.config.json time zone.
-   * Same-day intervals only: opens is inclusive, closes exclusive. Omit both times for a closed day.
-   */
-  hours: OpeningHours[];
-  /** One sentence about terms and holidays, shown beside the hours. */
-  termNote: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** No booking, payment or delivery promises. */
-    introduction: string;
-    /** Suggestions for the message text, not additional form inputs. */
-    usefulToInclude: string[];
-    /** What happens after a message arrives. */
-    reply: string;
-  };
-}
+export const headline: string = "Every great musician started with one note.";
+export const introduction = "Weekly one-to-one lessons in piano, strings, guitar, drums, woodwind and voice for ages 5 to adult, a five-minute walk from the Arts Centre.";
+export const publicEmail = "hello@next-music-lessons.jamstacks.net";
+export const publicPhone: string = "+61 3 7010 4632";
+export const foundingYear: string = "2009";
 
-export const business: Business = {
-  name: 'Treble Clef Music School',
-  wordmark: 'Treble Clef',
-  wordmarkLine: 'Music School, Southbank',
-  introduction:
-    'Playful one-to-one music lessons in Southbank, Melbourne: piano, strings, guitar, drums, woodwind and voice for ages 5 to adult, with termly student concerts.',
-  email: 'hello@next-music-lessons.jamstacks.net',
-  phone: '(03) 7010 4632',
-  address: {
-    line1: 'Studio 2, opposite the Melbourne Recital Centre',
-    addressLocality: 'Southbank',
-    addressRegion: 'VIC',
-    postalCode: '3006',
-    addressCountry: 'AU',
-  },
-  mapQuery: 'Melbourne Recital Centre, Southbank VIC',
-  directions: [
-    'Five minutes’ walk from the Arts Centre tram stop (routes 1, 3, 5, 6, 16, 64, 67 and 72).',
-    'Bike racks on Sturt Street, right outside the door.',
-  ],
-  hours: [
-    { day: 'Monday', opens: '14:30', closes: '20:00' },
-    { day: 'Tuesday', opens: '14:30', closes: '20:00' },
-    { day: 'Wednesday', opens: '14:30', closes: '20:00' },
-    { day: 'Thursday', opens: '14:30', closes: '20:00' },
-    { day: 'Friday', opens: '14:30', closes: '18:00' },
-    { day: 'Saturday', opens: '08:30', closes: '16:00' },
-    { day: 'Sunday' },
-  ],
-  termNote:
-    'Lessons run in four 10-week terms that follow the Victorian school calendar. We close on public holidays and during school holidays, except for holiday workshops.',
+// Street or landmark, town or suburb, region, postcode and country, one per line.
+export const studioAddress: string = "Melbourne Recital Centre\nSouthbank\nVIC\n3006\nAU";
+export const openingSchedule = "Mo-Th 14:30–20:00; Fr 14:30–18:00; Sa 08:30–16:00";
+const studioDirections: string = "Studio 2, opposite the";
+const travelNotes: readonly string[] = [
+  'Five minutes’ walk from the Arts Centre tram stop (routes 1, 3, 5, 6, 16, 64, 67 and 72).',
+  'Bike racks on Sturt Street, right outside the door.',
+];
+const termNote = "Lessons run in four 10-week terms that follow the Victorian school calendar. We close on public holidays and during school holidays, except for holiday workshops.";
+
+const [streetAddress = '', addressLocality = '', addressRegion = '', postalCode = '', addressCountry = ''] =
+  studioAddress.split('\n');
+const address = streetAddress ? { streetAddress, addressLocality, addressRegion, postalCode, addressCountry } : null;
+const wordmark = /^(.+)\s+(Music (?:School|Studio|Academy))$/i.exec(config.name);
+
+export const business = {
+  name: config.name,
+  description: config.description,
+  wordmark: wordmark?.[1] ?? config.name,
+  wordmarkLine: [wordmark?.[2], address?.addressLocality].filter(Boolean).join(', '),
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  phoneHref: publicPhone ? 'tel:' + publicPhone.replace(/[^\d+]/g, '') : '',
+  address,
+  mapQuery: address ? [streetAddress, addressLocality, addressRegion, postalCode, addressCountry].filter(Boolean).join(', ') : '',
+  directions: travelNotes,
+  hours: parseOpeningHours(openingSchedule),
+  termNote,
   enquiries: {
     introduction:
       'Ask about a trial lesson, a waitlist or group-class place, changing teacher or lesson length, or anything about our concerts.',
@@ -92,8 +52,18 @@ export const business: Business = {
   },
 };
 
-/** Single-line address for display and structured data. */
+/** Single-line studio address for display. */
 export function formattedAddress(): string {
-  const a = business.address;
-  return `${a.line1}, ${a.addressLocality} ${a.addressRegion} ${a.postalCode}`;
+  if (!address) return '';
+  const location = [address.addressLocality, address.addressRegion, address.postalCode].filter(Boolean).join(' ');
+  return [[studioDirections, address.streetAddress].filter(Boolean).join(' '), location].filter(Boolean).join(', ');
 }
+
+/** Landmark directions describe the studio vicinity but do not assert a postal street address. */
+export const postalAddress = address && {
+  ...(studioDirections ? {} : { streetAddress }),
+  addressLocality,
+  ...(addressRegion ? { addressRegion } : {}),
+  ...(postalCode ? { postalCode } : {}),
+  addressCountry,
+};

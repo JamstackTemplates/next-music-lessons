@@ -16,15 +16,15 @@ import './tailwind.input.css';
 // Fail the build with item-specific messages if an owner edit breaks the content rules.
 assertContent();
 
-const description = site.description || business.introduction;
+const description = site.description || business.description;
 // metadataBase already includes any base path, so give the image as a full URL when it is known.
 const ogImage = site.url ? `${site.url}/og.png` : asset('/og.png');
 
 export const metadata: Metadata = {
-  title: { default: `${business.name}: music lessons in Southbank, Melbourne`, template: `%s, ${business.name}` },
+  title: { default: business.name, template: `%s, ${business.name}` },
   description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
-  openGraph: { type: 'website', siteName: business.name, title: business.name, description, locale: 'en_AU',
+  openGraph: { type: 'website', siteName: business.name, title: business.name, description,
     images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name}: lessons, teachers and concerts` }] },
   twitter: { card: 'summary_large_image', images: [ogImage] },
 };
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en-AU" suppressHydrationWarning>
+  return <html lang="en" suppressHydrationWarning>
     <head><ThemeScript /></head>
     <body><ThemeProvider>
       <a className="skip-link" href="#main">Skip to content</a>

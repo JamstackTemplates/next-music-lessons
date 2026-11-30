@@ -6,6 +6,7 @@ import { InstrumentPicker } from '../components/instrument-picker';
 import { TeacherLineup } from '../components/teacher-programme';
 import { TermSteps } from '../components/term-steps';
 import { Visit } from '../components/visit';
+import { business, headline } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { site } from '../lib/site';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
@@ -16,11 +17,8 @@ export default function HomePage() {
   return <>
     <Hero>
       <Hero.Marking>Allegro con gioia</Hero.Marking>
-      <Hero.Heading>Every great musician started with one note.</Hero.Heading>
-      <Hero.Introduction>
-        Weekly one-to-one lessons in piano, strings, guitar, drums, woodwind and voice for ages 5 to adult,
-        a five-minute walk from the Arts Centre.
-      </Hero.Introduction>
+      <Hero.Heading>{headline}</Hero.Heading>
+      <Hero.Introduction>{business.introduction}</Hero.Introduction>
       <Hero.Actions>
         <Hero.Primary>Enquire about a trial lesson</Hero.Primary>
         <Hero.Secondary>See instruments &amp; term fees</Hero.Secondary>
@@ -79,10 +77,10 @@ export default function HomePage() {
     </FeeTempo>
 
     <Visit>
-      <Visit.Heading marking="Fine">Come and visit</Visit.Heading>
-      <Visit.Details hoursHeading="Front desk and lessons" />
+      <Visit.Heading marking="Fine">{business.address ? "Come and visit" : "Get in touch"}</Visit.Heading>
+      <Visit.Details hoursHeading="Front desk hours" />
     </Visit>
 
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(businessStructuredData(site.timeZone || undefined)) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(businessStructuredData(site.timeZone)) }} />
   </>;
 }
